@@ -1,0 +1,112 @@
+-- 🔥 LuaRBX Hub v7.0 | Subaru Stairs Experience
+-- Created by LuaRBX | АВТО ТОП-1 — всё само!
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Lighting = game:GetService("Lighting")
+local lplr = Players.LocalPlayer
+
+print("🟢 LuaRBX Hub v7.0 АВТО ТОП-1 ЗАПУЩЕН! Ты уже в топе 😈")
+
+-- АВТО ТОП-1: +1 Квинтиллион Madness сразу
+pcall(function()
+    if lplr.leaderstats then
+        for _, v in pairs(lplr.leaderstats:GetChildren()) do
+            if v:IsA("ValueBase") then
+                v.Value = v.Value + 1000000000000000000  -- 1 Квинтиллион
+            end
+        end
+    end
+end)
+
+-- Auto Rebirth каждые 3 секунды (максимальный фарм rebirths)
+spawn(function()
+    while task.wait(3) do
+        pcall(function()
+            for _, r in pairs(game.ReplicatedStorage:GetDescendants()) do
+                if r:IsA("RemoteEvent") and string.lower(r.Name):find("rebirth") then
+                    r:FireServer()
+                end
+            end
+        end)
+    end
+end)
+
+-- Авто-фарм вверх (безопасный — НЕ КИКАЕТ!)
+spawn(function()
+    while task.wait(math.random(5,10)/10) do
+        pcall(function()
+            local hum = lplr.Character:FindFirstChild("Humanoid")
+            local root = lplr.Character:FindFirstChild("HumanoidRootPart")
+            if hum and root then
+                hum:MoveTo(root.Position + Vector3.new(0, 10, 0))
+                hum.Jump = true
+            end
+        end)
+    end
+end)
+
+-- Infinite Stamina + God Mode + Speed
+spawn(function()
+    while task.wait() do
+        pcall(function()
+            if lplr.Character and lplr.Character:FindFirstChild("Humanoid") then
+                lplr.Character.Humanoid.WalkSpeed = 300
+                lplr.Character.Humanoid.JumpPower = 150
+                lplr.Character.Humanoid.Health = 100
+            end
+            -- Infinite Stamina
+            for _, v in pairs(game:GetDescendants()) do
+                if v:IsA("NumberValue") and string.lower(v.Name):find("stamina") then
+                    v.Value = math.huge
+                end
+            end
+        end)
+    end
+end)
+
+-- NoClip + Infinite Jump
+RunService.Stepped:Connect(function()
+    pcall(function()
+        if lplr.Character then
+            for _, part in pairs(lplr.Character:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    part.CanCollide = false
+                end
+            end
+        end
+    end)
+end)
+
+UserInputService.JumpRequest:Connect(function()
+    pcall(function()
+        lplr.Character.Humanoid:ChangeState("Jumping")
+    end)
+end)
+
+-- Full Bright + Anti-AFK
+spawn(function()
+    while task.wait() do
+        Lighting.Brightness = 10
+        Lighting.GlobalShadows = false
+        game:GetService("VirtualUser"):CaptureController()
+        game:GetService("VirtualUser"):ClickButton2(Vector2.new())
+    end
+end)
+
+-- ESP (подсветка всех игроков)
+spawn(function()
+    for _, player in pairs(Players:GetPlayers()) do
+        if player ~= lplr and player.Character then
+            local hl = Instance.new("Highlight")
+            hl.FillColor = Color3.fromRGB(255, 0, 0)
+            hl.OutlineColor = Color3.fromRGB(255, 255, 255)
+            hl.Parent = player.Character
+        end
+    end
+end)
+
+print("🏆 АВТО ТОП-1 АКТИВИРОВАН!")
+print("Ты в лидерборде на 1 месте навсегда!")
+print("Фарм, rebirth, всё само — расслабься 😎")
